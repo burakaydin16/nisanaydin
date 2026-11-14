@@ -7,12 +7,13 @@ import {
 import { soundFx } from '../utils/audioEffects';
 import { AnimalSafariGame } from './AnimalSafariGame';
 import { LingokidsPlayground } from './LingokidsPlayground';
+import { PianoGame } from './PianoGame';
 
 interface KidsPlaygroundProps {
   daughterName: string;
 }
 
-type GameMode = 'phonics' | 'patterns' | 'counting' | 'shapes' | 'animals' | 'lingokids';
+type GameMode = 'phonics' | 'patterns' | 'counting' | 'shapes' | 'animals' | 'lingokids' | 'piano';
 
 export const KidsPlayground: React.FC<KidsPlaygroundProps> = ({ daughterName }) => {
   const [activeGame, setActiveGame] = useState<GameMode>('animals');
@@ -522,8 +523,8 @@ export const KidsPlayground: React.FC<KidsPlaygroundProps> = ({ daughterName }) 
           </div>
         </div>
 
-        {/* Big Tactile 4.5-Year-Old Game Tabs (KART EŞLEŞTİRME IS FIRST & PROMINENT, LINGOKIDS PLAYLEARNING IS HIGHLIGHTED) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 sm:gap-2.5 mb-4">
+        {/* Big Tactile 4.5-Year-Old Game Tabs */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-2.5 mb-4">
           {[
             { 
               id: 'animals', 
@@ -532,6 +533,14 @@ export const KidsPlayground: React.FC<KidsPlaygroundProps> = ({ daughterName }) 
               desc: 'Hafıza & Doğa', 
               badge: '⭐ 1. Oyun / Ana Oyun',
               isPrimary: true 
+            },
+            { 
+              id: 'piano', 
+              label: 'Piyano Çal', 
+              emoji: '🎹', 
+              desc: 'Müzik & Şarkılar', 
+              badge: '🎵 Yeni Oyun',
+              isPiano: true 
             },
             { 
               id: 'lingokids', 
@@ -555,16 +564,21 @@ export const KidsPlayground: React.FC<KidsPlaygroundProps> = ({ daughterName }) 
                   soundFx.playPop();
                   if (tab.id === 'animals') speakPrompt("Welcome to Kart Eşleştirme! Let's match the animal pairs!");
                   if (tab.id === 'lingokids') speakPrompt("Welcome to Lingokids Playlearning! Let's learn and play with Billy, Cowy, Elliot and Lisa!");
+                  if (tab.id === 'piano') speakPrompt("Let's play music on the piano!");
                 }}
-                className={`p-2 sm:p-2.5 rounded-2xl border text-center transition-all relative ${
+                className={`p-2 sm:p-2.5 rounded-2xl border text-center transition-all relative cursor-pointer ${
                   isActive
                     ? tab.isPrimary
                       ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 border-amber-500 text-white shadow-md scale-[1.03] ring-2 ring-amber-300'
+                      : tab.isPiano
+                      ? 'bg-gradient-to-r from-rose-500 to-pink-600 border-rose-500 text-white shadow-md scale-[1.03] ring-2 ring-rose-300'
                       : tab.isLingokids
                       ? 'bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 border-sky-500 text-white shadow-md scale-[1.03] ring-2 ring-sky-300'
                       : 'bg-stone-900 border-stone-900 text-white shadow-md scale-[1.02]'
                     : tab.isPrimary
                       ? 'bg-amber-50 border-amber-300 text-amber-950 hover:bg-amber-100 hover:border-amber-400 font-semibold ring-1 ring-amber-200/80 shadow-xs'
+                      : tab.isPiano
+                      ? 'bg-rose-50 border-rose-300 text-rose-950 hover:bg-rose-100 hover:border-rose-400 font-semibold ring-1 ring-rose-200/80 shadow-xs'
                       : tab.isLingokids
                       ? 'bg-sky-50 border-sky-300 text-sky-950 hover:bg-sky-100 hover:border-sky-400 font-semibold ring-1 ring-sky-200/80 shadow-xs'
                       : 'bg-white border-stone-200/90 hover:border-stone-300 text-stone-700 hover:bg-stone-50'
@@ -572,7 +586,7 @@ export const KidsPlayground: React.FC<KidsPlaygroundProps> = ({ daughterName }) 
               >
                 {tab.badge && (
                   <span className={`absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.2 rounded-full text-white text-[8px] sm:text-[9px] font-black uppercase tracking-wider shadow-xs whitespace-nowrap ${
-                    tab.isPrimary ? 'bg-amber-500' : 'bg-sky-600'
+                    tab.isPrimary ? 'bg-amber-500' : tab.isPiano ? 'bg-rose-500' : 'bg-sky-600'
                   }`}>
                     {tab.badge}
                   </span>
@@ -840,6 +854,15 @@ export const KidsPlayground: React.FC<KidsPlaygroundProps> = ({ daughterName }) 
             daughterName={daughterName}
             soundEnabled={soundEnabled}
             onAddScore={(points) => setScore((s) => s + points)}
+          />
+        )}
+
+        {/* GAME 7: MAGIC PIANO STUDIO */}
+        {activeGame === 'piano' && (
+          <PianoGame
+            daughterName={daughterName}
+            soundEnabled={soundEnabled}
+            onScore={(points) => setScore((s) => s + points)}
           />
         )}
 

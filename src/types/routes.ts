@@ -4,5 +4,6 @@ export type AppRoute =
   | '/galeri'
   | '/mektuplar'
   | '/oyun'
+  | '/piyano'
   | '/boyama'
   | '/admin';

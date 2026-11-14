@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowLeft, Sparkles, Volume2, Palette } from 'lucide-react';
+import { ArrowLeft, Sparkles, Volume2, Palette, Music } from 'lucide-react';
 import { SiteConfig } from '../types/site';
 import { AppRoute } from '../types/routes';
 import { KidsPlayground } from '../components/KidsPlayground';
@@ -56,8 +56,17 @@ export const GamePage: React.FC<GamePageProps> = ({
           </h1>
         </div>
 
-        {/* Sağ: Boyama Odası Geçiş & Ses Durumu Rozeti */}
+        {/* Sağ: Piyano, Boyama Odası Geçiş & Ses Durumu Rozeti */}
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => onNavigate('/piyano')}
+            className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
+            title="Tam Ekran Piyano Odası"
+          >
+            <Music className="w-3.5 h-3.5 text-rose-500" />
+            <span className="hidden sm:inline">Piyano</span>
+          </button>
+
           <button
             onClick={() => onNavigate('/boyama')}
             className="px-3 py-1.5 rounded-xl bg-linear-to-r from-rose-500 to-indigo-600 hover:from-rose-600 hover:to-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"

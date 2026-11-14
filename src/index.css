@@ -12,3 +12,18 @@
 .font-display {
   font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 }
+
+@keyframes pianoFloat {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -95px) scale(1.25);
+  }
+}
+
+.animate-piano-float {
+  animation: pianoFloat 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

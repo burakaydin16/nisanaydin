@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   Heart, Calendar, MapPin, Sparkles, BookOpen, 
-  Camera, ArrowRight, ShieldCheck, Gamepad2, Award, Clock, Palette
+  Camera, ArrowRight, ShieldCheck, Gamepad2, Award, Clock, Palette, Music
 } from 'lucide-react';
 import { SiteConfig, Milestone, BlogPost, GalleryItem, GuestbookEntry } from '../types/site';
 import { AppRoute } from '../types/routes';
@@ -101,10 +101,18 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <button
                   onClick={() => onNavigate('/boyama')}
-                  className="px-5 py-2.5 bg-linear-to-r from-rose-500 to-indigo-600 hover:from-rose-600 hover:to-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center gap-2"
+                  className="px-5 py-2.5 bg-linear-to-r from-rose-500 to-indigo-600 hover:from-rose-600 hover:to-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center gap-2 cursor-pointer"
                 >
                   <Palette className="w-4 h-4 text-rose-200" />
                   <span>Sihirli Boyama & Hayal</span>
+                </button>
+
+                <button
+                  onClick={() => onNavigate('/piyano')}
+                  className="px-5 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <Music className="w-4 h-4 text-amber-600" />
+                  <span>Sihirli Piyano 🎹</span>
                 </button>
               </div>
 
@@ -171,7 +179,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           
           {/* Card 1: Milestones */}
           <div 
@@ -295,6 +303,32 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
             <div className="mt-6 pt-4 border-t border-indigo-200/60 flex items-center justify-between text-xs font-bold text-indigo-900 group-hover:text-indigo-700 transition-colors">
               <span>Boyama & Hayal Odası ✨</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </div>
+
+          {/* Card 6: Sihirli Piyano */}
+          <div 
+            onClick={() => onNavigate('/piyano')}
+            className="group p-6 rounded-2xl bg-amber-50/70 border border-amber-200 hover:border-amber-300 hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden"
+          >
+            <div className="absolute top-3 right-3 px-2 py-0.5 bg-rose-600 text-white rounded text-[10px] font-bold">
+              YENİ OYUN
+            </div>
+            <div>
+              <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Music className="w-6 h-6 text-amber-700" />
+              </div>
+              <div className="text-xs font-mono text-amber-600 mb-1">/piyano</div>
+              <h3 className="font-display font-bold text-lg text-stone-900 mb-2">
+                Sihirli Piyano & Müzik
+              </h3>
+              <p className="text-xs text-stone-600 line-clamp-3 leading-relaxed">
+                Gerçek piyano, ksilofon ve müzik kutusu sesleriyle serbestçe çalın, ışıklı rehberle çocuk şarkıları öğrenin ve melodinizi kaydedin.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-amber-200/60 flex items-center justify-between text-xs font-bold text-amber-900 group-hover:text-amber-700 transition-colors">
+              <span>Piyano Çalmaya Başla 🎹</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>

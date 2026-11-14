@@ -15,6 +15,7 @@ import { MilestonesPage } from './pages/MilestonesPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { LettersPage } from './pages/LettersPage';
 import { GamePage } from './pages/GamePage';
+import { PianoPage } from './pages/PianoPage';
 import { PaintingStudioPage } from './pages/PaintingStudioPage';
 import { AdminPanel } from './components/AdminPanel';
 import { AdminLoginModal } from './components/AdminLoginModal';
@@ -185,8 +186,8 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FDFCFB] flex flex-col font-sans selection:bg-rose-100 selection:text-rose-900">
       
-      {/* Multi-Page Navigation Header with clean / paths (Hidden on /oyun and /boyama for full-screen immersive studio) */}
-      {currentRoute !== '/oyun' && currentRoute !== '/boyama' && (
+      {/* Multi-Page Navigation Header with clean / paths (Hidden on /oyun, /piyano, and /boyama for full-screen immersive studio) */}
+      {currentRoute !== '/oyun' && currentRoute !== '/piyano' && currentRoute !== '/boyama' && (
         <Navbar
           config={config}
           currentRoute={currentRoute}
@@ -240,6 +241,14 @@ export default function App() {
 
         {currentRoute === '/oyun' && (
           <GamePage
+            config={config}
+            onNavigate={navigate}
+            onOpenAdmin={handleOpenAdmin}
+          />
+        )}
+
+        {currentRoute === '/piyano' && (
+          <PianoPage
             config={config}
             onNavigate={navigate}
             onOpenAdmin={handleOpenAdmin}

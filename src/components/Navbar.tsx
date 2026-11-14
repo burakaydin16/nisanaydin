@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, LayoutDashboard, Menu, X, Heart, Palette } from 'lucide-react';
+import { Sparkles, LayoutDashboard, Menu, X, Heart, Palette, Music } from 'lucide-react';
 import { SiteConfig } from '../types/site';
 import { AppRoute } from '../types/routes';
 
@@ -27,6 +27,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       route: '/oyun', 
       label: 'Oyun Odası', 
       icon: <Sparkles className="w-3.5 h-3.5 text-amber-500" />,
+      isSpecial: true 
+    },
+    { 
+      route: '/piyano', 
+      label: 'Piyano', 
+      icon: <Music className="w-3.5 h-3.5 text-rose-500" />,
       isSpecial: true 
     },
     { 

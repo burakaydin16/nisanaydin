@@ -62,6 +62,12 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
             <Sparkles className="w-3 h-3 text-amber-500" />
             <span>Oyun Alanı</span>
           </button>
+          <button 
+            onClick={() => onNavigate('/piyano')} 
+            className="hover:text-amber-700 text-stone-700 transition-colors flex items-center gap-1"
+          >
+            <span>🎹 Sihirli Piyano</span>
+          </button>
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-stone-100">
