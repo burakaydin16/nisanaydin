@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Compass, Maximize2, Minimize2, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Compass, Maximize2, Minimize2, RotateCcw, Ruler } from 'lucide-react';
 import { SiteConfig } from '../types/site';
 import { AppRoute } from '../types/routes';
+
+const TOUR_BASE_URL = '/virtual-tour/tour.html';
+const TOUR_VERSION = 'v=3';
 
 interface VirtualTourPageProps {
   config: SiteConfig;
@@ -15,13 +18,24 @@ export const VirtualTourPage: React.FC<VirtualTourPageProps> = ({
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isMeasuring, setIsMeasuring] = useState(false);
+  const [iframeSrc, setIframeSrc] = useState(`${TOUR_BASE_URL}?${TOUR_VERSION}`);
 
   useEffect(() => {
     const handleFsChange = () => {
       setIsFullscreen(Boolean(document.fullscreenElement));
     };
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data?.type === 'tour:measureState') {
+        setIsMeasuring(Boolean(event.data.active));
+      }
+    };
     document.addEventListener('fullscreenchange', handleFsChange);
-    return () => document.removeEventListener('fullscreenchange', handleFsChange);
+    window.addEventListener('message', handleMessage);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFsChange);
+      window.removeEventListener('message', handleMessage);
+    };
   }, []);
 
   const toggleFullscreen = async () => {
@@ -36,10 +50,18 @@ export const VirtualTourPage: React.FC<VirtualTourPageProps> = ({
     }
   };
 
+  const handleToggleMeasure = () => {
+    const next = !isMeasuring;
+    setIsMeasuring(next);
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: 'tour:toggleMeasure', on: next },
+      '*'
+    );
+  };
+
   const handleReload = () => {
-    if (iframeRef.current) {
-      iframeRef.current.src = '/virtual-tour/tour.html';
-    }
+    setIsMeasuring(false);
+    setIframeSrc(`${TOUR_BASE_URL}?${TOUR_VERSION}&t=${Date.now()}`);
   };
 
   return (
@@ -47,7 +69,7 @@ export const VirtualTourPage: React.FC<VirtualTourPageProps> = ({
       ref={wrapperRef}
       className="h-[100dvh] w-full overflow-hidden bg-[#cfd6da] text-stone-900 flex flex-col"
     >
-      <header className="h-12 sm:h-14 px-3 sm:px-5 bg-white border-b border-stone-200 flex items-center justify-between gap-3 shrink-0 z-20">
+      <header className="h-12 sm:h-14 px-3 sm:px-5 bg-white border-b border-stone-200 flex items-center justify-between gap-2 sm:gap-3 shrink-0 z-20">
         <button
           onClick={() => onNavigate('/')}
           className="group flex items-center gap-2 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
@@ -63,6 +85,20 @@ export const VirtualTourPage: React.FC<VirtualTourPageProps> = ({
         </h1>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            onClick={handleToggleMeasure}
+            aria-pressed={isMeasuring}
+            className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+              isMeasuring
+                ? 'bg-[#ffd400] border-stone-900 text-stone-900'
+                : 'bg-[#fff8d6] hover:bg-[#ffef9f] border-amber-300 text-stone-900'
+            }`}
+            title="İki nokta seçerek mesafe ölç (Cetvel)"
+          >
+            <Ruler className="w-3.5 h-3.5 shrink-0" />
+            <span>Cetvel</span>
+          </button>
+
           <button
             onClick={handleReload}
             className="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
@@ -92,7 +128,7 @@ export const VirtualTourPage: React.FC<VirtualTourPageProps> = ({
       <div className="flex-1 min-h-0 w-full relative">
         <iframe
           ref={iframeRef}
-          src="/virtual-tour/tour.html"
+          src={iframeSrc}
           title="3D Daire Sanal Turu"
           className="w-full h-full border-0 block bg-[#cfd6da]"
           allow="fullscreen; autoplay"
