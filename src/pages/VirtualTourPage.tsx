@@ -4,7 +4,7 @@ import { SiteConfig } from '../types/site';
 import { AppRoute } from '../types/routes';
 
 const TOUR_BASE_URL = '/virtual-tour/tour.html';
-const TOUR_VERSION = 'v=5';
+const TOUR_VERSION = 'v=7';
 
 interface VirtualTourPageProps {
   config: SiteConfig;
