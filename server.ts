@@ -349,6 +349,25 @@ async function start() {
     const vite = await createViteServer({
       server: { middlewareMode: true, hmr: false, ws: false },
       appType: 'spa',
+      plugins: [
+        {
+          name: 'disable-vite-client-ws',
+          apply: 'serve',
+          enforce: 'post',
+          transform(code, id) {
+            const cleanId = id.replace(/\\/g, '/').split('?')[0];
+            if (cleanId.endsWith('vite/dist/client/client.mjs') || cleanId.endsWith('vite/dist/client/bundledDevClient.mjs')) {
+              const patched = code.replace(
+                'transport.connect(createHMRHandler(handleMessage));',
+                '/* HMR WebSocket disabled in preview */'
+              );
+              if (patched !== code) {
+                return { code: patched, map: null };
+              }
+            }
+          },
+        },
+      ],
     });
     app.use(vite.middlewares);
   }
