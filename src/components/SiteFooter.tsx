@@ -68,6 +68,12 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
           >
             <span>🎹 Sihirli Piyano</span>
           </button>
+          <button 
+            onClick={() => onNavigate('/sanal-tur')} 
+            className="hover:text-stone-900 text-stone-700 transition-colors"
+          >
+            Sanal Tur
+          </button>
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-stone-100">

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, LayoutDashboard, Menu, X, Heart, Palette, Music } from 'lucide-react';
+import { Sparkles, LayoutDashboard, Menu, X, Heart, Palette, Music, Compass } from 'lucide-react';
 import { SiteConfig } from '../types/site';
 import { AppRoute } from '../types/routes';
 
@@ -41,6 +41,11 @@ export const Navbar: React.FC<NavbarProps> = ({
       icon: <Palette className="w-3.5 h-3.5 text-rose-500" />,
       isSpecial: true 
     },
+    { 
+      route: '/sanal-tur', 
+      label: 'Sanal Tur', 
+      icon: <Compass className="w-3.5 h-3.5 text-stone-700" />
+    },
   ];
 
   const handleLinkClick = (route: AppRoute) => {
@@ -70,14 +75,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-stone-600">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-sm font-medium text-stone-600">
             {navItems.map((item) => {
               const isActive = currentRoute === item.route;
               return (
                 <button
                   key={item.route}
                   onClick={() => handleLinkClick(item.route)}
-                  className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                  className={`px-2.5 xl:px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? item.isSpecial
                         ? 'bg-rose-100 text-rose-900 font-semibold shadow-2xs'
@@ -112,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Mobile hamburger button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-stone-600 hover:text-stone-900 hover:bg-stone-100 rounded-lg transition-colors"
+              className="lg:hidden p-2 text-stone-600 hover:text-stone-900 hover:bg-stone-100 rounded-lg transition-colors"
               aria-label="Menüyü Aç"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -124,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-stone-200 bg-white px-4 pt-3 pb-4 space-y-1 shadow-lg animate-in slide-in-from-top-2">
+        <div className="lg:hidden border-b border-stone-200 bg-white px-4 pt-3 pb-4 space-y-1 shadow-lg animate-in slide-in-from-top-2">
           {navItems.map((item) => {
             const isActive = currentRoute === item.route;
             return (

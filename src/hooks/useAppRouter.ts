@@ -26,6 +26,9 @@ export function normalizePath(path: string): AppRoute {
   if (clean.startsWith('/boyama') || clean.startsWith('/paint') || clean.startsWith('/cizim') || clean.startsWith('/resim') || clean.startsWith('/studio')) {
     return '/boyama';
   }
+  if (clean.startsWith('/sanal-tur') || clean.startsWith('/sanaltur') || clean.startsWith('/tur') || clean.startsWith('/tour') || clean.startsWith('/3d')) {
+    return '/sanal-tur';
+  }
   if (clean.startsWith('/admin') || clean.startsWith('/yonetim') || clean.startsWith('/panel')) {
     return '/admin';
   }

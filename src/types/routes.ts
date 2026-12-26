@@ -6,4 +6,5 @@ export type AppRoute =
   | '/oyun'
   | '/piyano'
   | '/boyama'
+  | '/sanal-tur'
   | '/admin';

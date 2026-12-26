@@ -17,6 +17,7 @@ import { LettersPage } from './pages/LettersPage';
 import { GamePage } from './pages/GamePage';
 import { PianoPage } from './pages/PianoPage';
 import { PaintingStudioPage } from './pages/PaintingStudioPage';
+import { VirtualTourPage } from './pages/VirtualTourPage';
 import { AdminPanel } from './components/AdminPanel';
 import { AdminLoginModal } from './components/AdminLoginModal';
 import { supabaseService } from './services/supabase';
@@ -186,8 +187,8 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FDFCFB] flex flex-col font-sans selection:bg-rose-100 selection:text-rose-900">
       
-      {/* Multi-Page Navigation Header with clean / paths (Hidden on /oyun, /piyano, and /boyama for full-screen immersive studio) */}
-      {currentRoute !== '/oyun' && currentRoute !== '/piyano' && currentRoute !== '/boyama' && (
+      {/* Multi-Page Navigation Header with clean / paths (Hidden on /oyun, /piyano, /boyama, and /sanal-tur for full-screen immersive view) */}
+      {currentRoute !== '/oyun' && currentRoute !== '/piyano' && currentRoute !== '/boyama' && currentRoute !== '/sanal-tur' && (
         <Navbar
           config={config}
           currentRoute={currentRoute}
@@ -257,6 +258,14 @@ export default function App() {
 
         {currentRoute === '/boyama' && (
           <PaintingStudioPage
+            config={config}
+            onNavigate={navigate}
+            onOpenAdmin={handleOpenAdmin}
+          />
+        )}
+
+        {currentRoute === '/sanal-tur' && (
+          <VirtualTourPage
             config={config}
             onNavigate={navigate}
             onOpenAdmin={handleOpenAdmin}

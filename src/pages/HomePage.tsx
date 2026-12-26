@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   Heart, Calendar, MapPin, Sparkles, BookOpen, 
-  Camera, ArrowRight, ShieldCheck, Gamepad2, Award, Clock, Palette, Music
+  Camera, ArrowRight, ShieldCheck, Gamepad2, Award, Clock, Palette, Music, Compass
 } from 'lucide-react';
 import { SiteConfig, Milestone, BlogPost, GalleryItem, GuestbookEntry } from '../types/site';
 import { AppRoute } from '../types/routes';
@@ -333,6 +333,32 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
+        </div>
+
+        {/* Full-width Featured Section: 3D Sanal Tur */}
+        <div
+          onClick={() => onNavigate('/sanal-tur')}
+          className="mt-6 group p-6 sm:p-7 rounded-2xl bg-stone-900 text-white border border-stone-800 hover:border-stone-600 hover:shadow-xl transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+        >
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-white/10 text-amber-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <Compass className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="text-xs font-mono text-stone-400 mb-1">/sanal-tur · 10 Bölüm · 96,10 m²</div>
+              <h3 className="font-display font-bold text-lg sm:text-xl text-white">
+                3D Daire Sanal Turu
+              </h3>
+              <p className="text-xs sm:text-sm text-stone-300 mt-1 max-w-2xl leading-relaxed">
+                Oda ölçüleri, duvar yerleşimi ve mobilyaları birebir kat planından üretilmiş 3D sanal tur. Zemine tıklayarak veya WASD ile yürüyün, gece/gündüz ışığını değiştirin, kuş bakışı ve dış cephe görünümlerine geçin.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-stone-900 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 self-start sm:self-center group-hover:bg-amber-300 transition-colors">
+            <span>Sanal Turu Aç</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </div>
         </div>
       </section>
 
